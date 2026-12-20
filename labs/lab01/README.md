@@ -117,6 +117,10 @@
 ```yaml
 defaults:
   device: eos
+  devices:
+    eos:
+      clab:
+        image: ceos:4.33.4M
 
 provider: clab
 
@@ -132,7 +136,6 @@ nodes:
   leaf3-pod1-dc1:
     loopback.ipv4: 10.10.4.67/32
 
-  # Конечные хосты (Linux-контейнеры)
   srv1-pod1-dc1:
     device: linux
   srv2-pod1-dc1:
@@ -191,7 +194,7 @@ links:
         ifname: Ethernet2
         ipv4: 10.10.5.11/31
 
-  # Линки от Leaf к серверам (автоматическая /24 адресация из пула netlab)
+  # Линки от Leaf к серверам
   - interfaces:
       - node: leaf1-pod1-dc1
         ifname: Ethernet3
