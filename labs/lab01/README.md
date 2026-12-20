@@ -109,7 +109,7 @@
 
 ---
 
-## Описание топологии для netlab (`topology.yml`)
+## Описание топологии netlab (`topology.yml`)
 
 <details>
 <summary><b>Показать файл topology.yml</b></summary>
