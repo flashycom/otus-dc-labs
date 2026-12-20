@@ -132,6 +132,14 @@ nodes:
   leaf3-pod1-dc1:
     loopback.ipv4: 10.10.4.67/32
 
+  # Конечные хосты (Linux-контейнеры)
+  srv1-pod1-dc1:
+    device: linux
+  srv2-pod1-dc1:
+    device: linux
+  srv3-pod1-dc1:
+    device: linux
+
 links:
   # Линки от spine1-pod1-dc1
   - interfaces:
@@ -182,6 +190,25 @@ links:
       - node: leaf3-pod1-dc1
         ifname: Ethernet2
         ipv4: 10.10.5.11/31
+
+  # Линки от Leaf к серверам (автоматическая /24 адресация из пула netlab)
+  - interfaces:
+      - node: leaf1-pod1-dc1
+        ifname: Ethernet3
+      - node: srv1-pod1-dc1
+        ifname: eth1
+
+  - interfaces:
+      - node: leaf2-pod1-dc1
+        ifname: Ethernet3
+      - node: srv2-pod1-dc1
+        ifname: eth1
+
+  - interfaces:
+      - node: leaf3-pod1-dc1
+        ifname: Ethernet3
+      - node: srv3-pod1-dc1
+        ifname: eth1
 ```
 
 </details>
