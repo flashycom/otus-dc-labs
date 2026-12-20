@@ -113,7 +113,6 @@
 
 Итоговые конфигурации (`running-config`), собранные с устройств после развёртывания с помощью `netlab collect`, а также файл описания топологии загружены в репозиторий:
 
-* **Топология стенда:** [topology.yml](topology.yml)
 * **Конфигурации коммутаторов (`config/`):**
   * [spine1-pod1-dc1.cfg](config/spine1-pod1-dc1.cfg)
   * [spine2-pod1-dc1.cfg](config/spine2-pod1-dc1.cfg)
