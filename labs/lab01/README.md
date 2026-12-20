@@ -96,14 +96,11 @@
 | **spine2-pod1-dc1** | Spine | Eth1/2 | `10.10.5.8/31` | `leaf2-pod1-dc1` (Eth1/2) |
 | **spine2-pod1-dc1** | Spine | Eth1/3 | `10.10.5.10/31` | `leaf3-pod1-dc1` (Eth1/2) |
 | **leaf1-pod1-dc1** | Leaf | Loopback0 | `10.10.4.65/32` | — |
-| **leaf1-pod1-dc1** | Leaf | Loopback1 (VTEP) | `10.10.4.129/32` | — |
 | **leaf1-pod1-dc1** | Leaf | Eth1/1 | `10.10.5.1/31` | `spine1-pod1-dc1` (Eth1/1) |
 | **leaf1-pod1-dc1** | Leaf | Eth1/2 | `10.10.5.7/31` | `spine2-pod1-dc1` (Eth1/1) |
 | **leaf2-pod1-dc1** | Leaf | Loopback0 | `10.10.4.66/32` | — |
-| **leaf2-pod1-dc1** | Leaf | Loopback1 (VTEP) | `10.10.4.130/32` | — |
 | **leaf2-pod1-dc1** | Leaf | Eth1/1 | `10.10.5.3/31` | `spine1-pod1-dc1` (Eth1/2) |
 | **leaf2-pod1-dc1** | Leaf | Eth1/2 | `10.10.5.9/31` | `spine2-pod1-dc1` (Eth1/2) |
 | **leaf3-pod1-dc1** | Leaf | Loopback0 | `10.10.4.67/32` | — |
-| **leaf3-pod1-dc1** | Leaf | Loopback1 (VTEP) | `10.10.4.131/32` | — |
 | **leaf3-pod1-dc1** | Leaf | Eth1/1 | `10.10.5.5/31` | `spine1-pod1-dc1` (Eth1/3) |
 | **leaf3-pod1-dc1** | Leaf | Eth1/2 | `10.10.5.11/31` | `spine2-pod1-dc1` (Eth1/3) |
