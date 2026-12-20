@@ -121,6 +121,7 @@
   * [leaf2-pod1-dc1.cfg](config/leaf2-pod1-dc1.cfg)
   * [leaf3-pod1-dc1.cfg](config/leaf3-pod1-dc1.cfg)
 
+* **Топология стенда:** [topology.yml](topology.yml)
 <details>
 <summary><b>Показать файл topology.yml</b></summary>
 
