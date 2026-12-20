@@ -1,2 +1,6 @@
-# otus-dc-labs
-My labs for the Otus course "Data Center Network Design"
+# OTUS — Дизайн сетей ЦОД
+
+Репозиторий с практическими и лабораторными работами по курсу "Дизайн сетей ЦОД" | OTUS
+
+## Лабораторные работы
+* [Lab01. Проектирование адресного пространства (CLOS Spine-Leaf)](labs/lab01)
