@@ -212,3 +212,111 @@ links:
 ```
 
 </details>
+
+## Проверка интерфейсов и IP-связности
+
+<details>
+<summary><b>Проверка на spine1-pod1-dc1 (show ip interface brief & ping)</b></summary>
+
+```text
+spine1-pod1-dc1#sh ip int br
+                                                                                   Address
+Interface         IP Address               Status       Protocol            MTU    Owner
+----------------- ------------------------ ------------ -------------- ----------- -------
+Ethernet1         10.10.5.0/31             up           up                 1500
+Ethernet2         10.10.5.2/31             up           up                 1500
+Ethernet3         10.10.5.4/31             up           up                 1500
+Loopback0         10.10.4.1/32             up           up                65535
+Management0       192.168.121.101/24       up           up                 1500
+
+spine1-pod1-dc1#ping 10.10.5.1
+PING 10.10.5.1 (10.10.5.1) 72(100) bytes of data.
+80 bytes from 10.10.5.1: icmp_seq=1 ttl=64 time=0.060 ms
+80 bytes from 10.10.5.1: icmp_seq=2 ttl=64 time=0.028 ms
+80 bytes from 10.10.5.1: icmp_seq=3 ttl=64 time=0.018 ms
+80 bytes from 10.10.5.1: icmp_seq=4 ttl=64 time=0.009 ms
+80 bytes from 10.10.5.1: icmp_seq=5 ttl=64 time=0.008 ms
+
+--- 10.10.5.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 1ms
+rtt min/avg/max/mdev = 0.008/0.024/0.060/0.019 ms, ipg/ewma 0.240/0.041 ms
+
+spine1-pod1-dc1#ping 10.10.5.3
+PING 10.10.5.3 (10.10.5.3) 72(100) bytes of data.
+80 bytes from 10.10.5.3: icmp_seq=1 ttl=64 time=0.054 ms
+80 bytes from 10.10.5.3: icmp_seq=2 ttl=64 time=0.033 ms
+80 bytes from 10.10.5.3: icmp_seq=3 ttl=64 time=0.026 ms
+80 bytes from 10.10.5.3: icmp_seq=4 ttl=64 time=0.049 ms
+80 bytes from 10.10.5.3: icmp_seq=5 ttl=64 time=0.024 ms
+
+--- 10.10.5.3 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4ms
+rtt min/avg/max/mdev = 0.024/0.037/0.054/0.012 ms, ipg/ewma 1.067/0.045 ms
+
+spine1-pod1-dc1#ping 10.10.5.5
+PING 10.10.5.5 (10.10.5.5) 72(100) bytes of data.
+80 bytes from 10.10.5.5: icmp_seq=1 ttl=64 time=0.059 ms
+80 bytes from 10.10.5.5: icmp_seq=2 ttl=64 time=0.043 ms
+80 bytes from 10.10.5.5: icmp_seq=3 ttl=64 time=0.027 ms
+80 bytes from 10.10.5.5: icmp_seq=4 ttl=64 time=0.026 ms
+80 bytes from 10.10.5.5: icmp_seq=5 ttl=64 time=0.023 ms
+
+--- 10.10.5.5 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4ms
+rtt min/avg/max/mdev = 0.023/0.035/0.059/0.013 ms, ipg/ewma 1.015/0.046 ms
+```
+
+</details>
+
+<details>
+<summary><b>Проверка на spine2-pod1-dc1 (show ip interface brief & ping)</b></summary>
+
+```text
+spine2-pod1-dc1#sh ip int br
+                                                                                   Address
+Interface         IP Address               Status       Protocol            MTU    Owner
+----------------- ------------------------ ------------ -------------- ----------- -------
+Ethernet1         10.10.5.6/31             up           up                 1500
+Ethernet2         10.10.5.8/31             up           up                 1500
+Ethernet3         10.10.5.10/31            up           up                 1500
+Loopback0         10.10.4.2/32             up           up                65535
+Management0       192.168.121.102/24       up           up                 1500
+
+spine2-pod1-dc1#ping 10.10.5.7
+PING 10.10.5.7 (10.10.5.7) 72(100) bytes of data.
+80 bytes from 10.10.5.7: icmp_seq=1 ttl=64 time=0.056 ms
+80 bytes from 10.10.5.7: icmp_seq=2 ttl=64 time=0.029 ms
+80 bytes from 10.10.5.7: icmp_seq=3 ttl=64 time=0.028 ms
+80 bytes from 10.10.5.7: icmp_seq=4 ttl=64 time=0.025 ms
+80 bytes from 10.10.5.7: icmp_seq=5 ttl=64 time=0.012 ms
+
+--- 10.10.5.7 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 2ms
+rtt min/avg/max/mdev = 0.012/0.030/0.056/0.014 ms, ipg/ewma 0.539/0.042 ms
+
+spine2-pod1-dc1#ping 10.10.5.9
+PING 10.10.5.9 (10.10.5.9) 72(100) bytes of data.
+80 bytes from 10.10.5.9: icmp_seq=1 ttl=64 time=0.052 ms
+80 bytes from 10.10.5.9: icmp_seq=2 ttl=64 time=0.030 ms
+80 bytes from 10.10.5.9: icmp_seq=3 ttl=64 time=0.006 ms
+80 bytes from 10.10.5.9: icmp_seq=4 ttl=64 time=0.017 ms
+80 bytes from 10.10.5.9: icmp_seq=5 ttl=64 time=0.018 ms
+
+--- 10.10.5.9 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 2ms
+rtt min/avg/max/mdev = 0.006/0.024/0.052/0.015 ms, ipg/ewma 0.459/0.037 ms
+
+spine2-pod1-dc1#ping 10.10.5.11
+PING 10.10.5.11 (10.10.5.11) 72(100) bytes of data.
+80 bytes from 10.10.5.11: icmp_seq=1 ttl=64 time=0.048 ms
+80 bytes from 10.10.5.11: icmp_seq=2 ttl=64 time=0.031 ms
+80 bytes from 10.10.5.11: icmp_seq=3 ttl=64 time=0.012 ms
+80 bytes from 10.10.5.11: icmp_seq=4 ttl=64 time=0.008 ms
+80 bytes from 10.10.5.11: icmp_seq=5 ttl=64 time=0.007 ms
+
+--- 10.10.5.11 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 3ms
+rtt min/avg/max/mdev = 0.007/0.021/0.048/0.015 ms, ipg/ewma 0.770/0.033 ms
+```
+
+</details>
