@@ -174,3 +174,273 @@ links:
 ```
 
 </details>
+
+## Проверка соседства и маршрутизации OSPF
+
+<details>
+<summary><b>Проверка на spine1-pod1-dc1 (show ip ospf neighbor & show ip route ospf)</b></summary>
+
+```text
+spine1-pod1-dc1#sh ip ospf neigh
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+10.10.4.66      1        default  0   FULL                   00:00:36    10.10.5.3       Ethernet2
+10.10.4.65      1        default  0   FULL                   00:00:34    10.10.5.1       Ethernet1
+10.10.4.67      1        default  0   FULL                   00:00:30    10.10.5.5       Ethernet3
+spine1-pod1-dc1#
+spine1-pod1-dc1#sh ip ro ospf
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
+       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
+       N2 - OSPF NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ O        10.10.4.2/32 [110/30]
+           via 10.10.5.1, Ethernet1
+           via 10.10.5.3, Ethernet2
+           via 10.10.5.5, Ethernet3
+ O        10.10.4.65/32 [110/20]
+           via 10.10.5.1, Ethernet1
+ O        10.10.4.66/32 [110/20]
+           via 10.10.5.3, Ethernet2
+ O        10.10.4.67/32 [110/20]
+           via 10.10.5.5, Ethernet3
+ O        10.10.5.6/31 [110/20]
+           via 10.10.5.1, Ethernet1
+ O        10.10.5.8/31 [110/20]
+           via 10.10.5.3, Ethernet2
+ O        10.10.5.10/31 [110/20]
+           via 10.10.5.5, Ethernet3
+ O        172.16.0.0/24 [110/20]
+           via 10.10.5.1, Ethernet1
+ O        172.16.1.0/24 [110/20]
+           via 10.10.5.3, Ethernet2
+ O        172.16.2.0/24 [110/20]
+           via 10.10.5.5, Ethernet3
+```
+
+</details>
+
+<details>
+<summary><b>Проверка на spine2-pod1-dc1 (show ip ospf neighbor & show ip route ospf)</b></summary>
+
+```text
+spine2-pod1-dc1#sh ip ospf neigh
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+10.10.4.66      1        default  0   FULL                   00:00:37    10.10.5.9       Ethernet2
+10.10.4.65      1        default  0   FULL                   00:00:34    10.10.5.7       Ethernet1
+10.10.4.67      1        default  0   FULL                   00:00:32    10.10.5.11      Ethernet3
+spine2-pod1-dc1#
+spine2-pod1-dc1#sh ip ro ospf
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
+       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
+       N2 - OSPF NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ O        10.10.4.1/32 [110/30]
+           via 10.10.5.7, Ethernet1
+           via 10.10.5.9, Ethernet2
+           via 10.10.5.11, Ethernet3
+ O        10.10.4.65/32 [110/20]
+           via 10.10.5.7, Ethernet1
+ O        10.10.4.66/32 [110/20]
+           via 10.10.5.9, Ethernet2
+ O        10.10.4.67/32 [110/20]
+           via 10.10.5.11, Ethernet3
+ O        10.10.5.0/31 [110/20]
+           via 10.10.5.7, Ethernet1
+ O        10.10.5.2/31 [110/20]
+           via 10.10.5.9, Ethernet2
+ O        10.10.5.4/31 [110/20]
+           via 10.10.5.11, Ethernet3
+ O        172.16.0.0/24 [110/20]
+           via 10.10.5.7, Ethernet1
+ O        172.16.1.0/24 [110/20]
+           via 10.10.5.9, Ethernet2
+ O        172.16.2.0/24 [110/20]
+           via 10.10.5.11, Ethernet3
+```
+
+</details>
+
+<details>
+<summary><b>Проверка на leaf1-pod1-dc1 (show ip ospf neighbor & show ip route ospf)</b></summary>
+
+```text
+leaf1-pod1-dc1#sh ip ospf neigh
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+10.10.4.2       1        default  0   FULL                   00:00:34    10.10.5.6       Ethernet2
+10.10.4.1       1        default  0   FULL                   00:00:35    10.10.5.0       Ethernet1
+leaf1-pod1-dc1#
+leaf1-pod1-dc1#sh ip ro ospf
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
+       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
+       N2 - OSPF NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ O        10.10.4.1/32 [110/20]
+           via 10.10.5.0, Ethernet1
+ O        10.10.4.2/32 [110/20]
+           via 10.10.5.6, Ethernet2
+ O        10.10.4.66/32 [110/30]
+           via 10.10.5.0, Ethernet1
+           via 10.10.5.6, Ethernet2
+ O        10.10.4.67/32 [110/30]
+           via 10.10.5.0, Ethernet1
+           via 10.10.5.6, Ethernet2
+ O        10.10.5.2/31 [110/20]
+           via 10.10.5.0, Ethernet1
+ O        10.10.5.4/31 [110/20]
+           via 10.10.5.0, Ethernet1
+ O        10.10.5.8/31 [110/20]
+           via 10.10.5.6, Ethernet2
+ O        10.10.5.10/31 [110/20]
+           via 10.10.5.6, Ethernet2
+ O        172.16.1.0/24 [110/30]
+           via 10.10.5.0, Ethernet1
+           via 10.10.5.6, Ethernet2
+ O        172.16.2.0/24 [110/30]
+           via 10.10.5.0, Ethernet1
+           via 10.10.5.6, Ethernet2
+```
+
+</details>
+
+<details>
+<summary><b>Проверка на leaf2-pod1-dc1 (show ip ospf neighbor & show ip route ospf)</b></summary>
+
+```text
+leaf2-pod1-dc1#sh ip ospf neigh
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+10.10.4.2       1        default  0   FULL                   00:00:29    10.10.5.8       Ethernet2
+10.10.4.1       1        default  0   FULL                   00:00:36    10.10.5.2       Ethernet1
+leaf2-pod1-dc1#
+leaf2-pod1-dc1#sh ip ro ospf
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
+       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
+       N2 - OSPF NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ O        10.10.4.1/32 [110/20]
+           via 10.10.5.2, Ethernet1
+ O        10.10.4.2/32 [110/20]
+           via 10.10.5.8, Ethernet2
+ O        10.10.4.65/32 [110/30]
+           via 10.10.5.2, Ethernet1
+           via 10.10.5.8, Ethernet2
+ O        10.10.4.67/32 [110/30]
+           via 10.10.5.2, Ethernet1
+           via 10.10.5.8, Ethernet2
+ O        10.10.5.0/31 [110/20]
+           via 10.10.5.2, Ethernet1
+ O        10.10.5.4/31 [110/20]
+           via 10.10.5.2, Ethernet1
+ O        10.10.5.6/31 [110/20]
+           via 10.10.5.8, Ethernet2
+ O        10.10.5.10/31 [110/20]
+           via 10.10.5.8, Ethernet2
+ O        172.16.0.0/24 [110/30]
+           via 10.10.5.2, Ethernet1
+           via 10.10.5.8, Ethernet2
+ O        172.16.2.0/24 [110/30]
+           via 10.10.5.2, Ethernet1
+           via 10.10.5.8, Ethernet2
+```
+
+</details>
+
+<details>
+<summary><b>Проверка на leaf3-pod1-dc1 (show ip ospf neighbor & show ip route ospf)</b></summary>
+
+```text
+leaf3-pod1-dc1#sh ip ospf neigh
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+10.10.4.2       1        default  0   FULL                   00:00:38    10.10.5.10      Ethernet2
+10.10.4.1       1        default  0   FULL                   00:00:29    10.10.5.4       Ethernet1
+leaf3-pod1-dc1#
+leaf3-pod1-dc1#sh ip ro ospf
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
+       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
+       N2 - OSPF NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ O        10.10.4.1/32 [110/20]
+           via 10.10.5.4, Ethernet1
+ O        10.10.4.2/32 [110/20]
+           via 10.10.5.10, Ethernet2
+ O        10.10.4.65/32 [110/30]
+           via 10.10.5.4, Ethernet1
+           via 10.10.5.10, Ethernet2
+ O        10.10.4.66/32 [110/30]
+           via 10.10.5.4, Ethernet1
+           via 10.10.5.10, Ethernet2
+ O        10.10.5.0/31 [110/20]
+           via 10.10.5.4, Ethernet1
+ O        10.10.5.2/31 [110/20]
+           via 10.10.5.4, Ethernet1
+ O        10.10.5.6/31 [110/20]
+           via 10.10.5.10, Ethernet2
+ O        10.10.5.8/31 [110/20]
+           via 10.10.5.10, Ethernet2
+ O        172.16.0.0/24 [110/30]
+           via 10.10.5.4, Ethernet1
+           via 10.10.5.10, Ethernet2
+ O        172.16.1.0/24 [110/30]
+           via 10.10.5.4, Ethernet1
+           via 10.10.5.10, Ethernet2
+```
+
+</details>
