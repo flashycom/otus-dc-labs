@@ -1,0 +1,119 @@
+defaults:
+  device: eos
+  devices:
+    eos:
+      clab:
+        image: ceos:4.33.4M
+  ospf:
+    area: 0
+    passive: True
+
+provider: clab
+
+module: [ ospf ]
+
+nodes:
+  spine1-pod1-dc1:
+    loopback.ipv4: 10.10.4.1/32
+    ospf.router_id: 10.10.4.1
+  spine2-pod1-dc1:
+    loopback.ipv4: 10.10.4.2/32
+    ospf.router_id: 10.10.4.2
+  leaf1-pod1-dc1:
+    loopback.ipv4: 10.10.4.65/32
+    ospf.router_id: 10.10.4.65
+  leaf2-pod1-dc1:
+    loopback.ipv4: 10.10.4.66/32
+    ospf.router_id: 10.10.4.66
+  leaf3-pod1-dc1:
+    loopback.ipv4: 10.10.4.67/32
+    ospf.router_id: 10.10.4.67
+
+  srv1-pod1-dc1:
+    device: linux
+  srv2-pod1-dc1:
+    device: linux
+  srv3-pod1-dc1:
+    device: linux
+
+links:
+  # Линки от spine1-pod1-dc1
+  - interfaces:
+      - node: spine1-pod1-dc1
+        ifname: Ethernet1
+        ipv4: 10.10.5.0/31
+      - node: leaf1-pod1-dc1
+        ifname: Ethernet1
+        ipv4: 10.10.5.1/31
+    ospf.passive: False
+    ospf.network_type: point-to-point
+
+  - interfaces:
+      - node: spine1-pod1-dc1
+        ifname: Ethernet2
+        ipv4: 10.10.5.2/31
+      - node: leaf2-pod1-dc1
+        ifname: Ethernet1
+        ipv4: 10.10.5.3/31
+    ospf.passive: False
+    ospf.network_type: point-to-point
+
+  - interfaces:
+      - node: spine1-pod1-dc1
+        ifname: Ethernet3
+        ipv4: 10.10.5.4/31
+      - node: leaf3-pod1-dc1
+        ifname: Ethernet1
+        ipv4: 10.10.5.5/31
+    ospf.passive: False
+    ospf.network_type: point-to-point
+
+  # Линки от spine2-pod1-dc1
+  - interfaces:
+      - node: spine2-pod1-dc1
+        ifname: Ethernet1
+        ipv4: 10.10.5.6/31
+      - node: leaf1-pod1-dc1
+        ifname: Ethernet2
+        ipv4: 10.10.5.7/31
+    ospf.passive: False
+    ospf.network_type: point-to-point
+
+  - interfaces:
+      - node: spine2-pod1-dc1
+        ifname: Ethernet2
+        ipv4: 10.10.5.8/31
+      - node: leaf2-pod1-dc1
+        ifname: Ethernet2
+        ipv4: 10.10.5.9/31
+    ospf.passive: False
+    ospf.network_type: point-to-point
+
+  - interfaces:
+      - node: spine2-pod1-dc1
+        ifname: Ethernet3
+        ipv4: 10.10.5.10/31
+      - node: leaf3-pod1-dc1
+        ifname: Ethernet2
+        ipv4: 10.10.5.11/31
+    ospf.passive: False
+    ospf.network_type: point-to-point
+
+  # Линки от Leaf к серверам
+  - interfaces:
+      - node: leaf1-pod1-dc1
+        ifname: Ethernet3
+      - node: srv1-pod1-dc1
+        ifname: eth1
+
+  - interfaces:
+      - node: leaf2-pod1-dc1
+        ifname: Ethernet3
+      - node: srv2-pod1-dc1
+        ifname: eth1
+
+  - interfaces:
+      - node: leaf3-pod1-dc1
+        ifname: Ethernet3
+      - node: srv3-pod1-dc1
+        ifname: eth1
