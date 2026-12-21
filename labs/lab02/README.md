@@ -175,10 +175,10 @@ links:
 
 </details>
 
-## Проверка соседства и маршрутизации OSPF
+## Проверка соседства и маршрутизации OSPF (show ip ospf neighbor & show ip route ospf)
 
 <details>
-<summary><b>Проверка на spine1-pod1-dc1 (show ip ospf neighbor & show ip route ospf)</b></summary>
+<summary><b>Проверка на spine1-pod1-dc1</b></summary>
 
 ```text
 spine1-pod1-dc1#sh ip ospf neigh
@@ -231,7 +231,7 @@ Source Codes:
 </details>
 
 <details>
-<summary><b>Проверка на spine2-pod1-dc1 (show ip ospf neighbor & show ip route ospf)</b></summary>
+<summary><b>Проверка на spine2-pod1-dc1</b></summary>
 
 ```text
 spine2-pod1-dc1#sh ip ospf neigh
@@ -284,7 +284,7 @@ Source Codes:
 </details>
 
 <details>
-<summary><b>Проверка на leaf1-pod1-dc1 (show ip ospf neighbor & show ip route ospf)</b></summary>
+<summary><b>Проверка на leaf1-pod1-dc1</b></summary>
 
 ```text
 leaf1-pod1-dc1#sh ip ospf neigh
@@ -338,7 +338,7 @@ Source Codes:
 </details>
 
 <details>
-<summary><b>Проверка на leaf2-pod1-dc1 (show ip ospf neighbor & show ip route ospf)</b></summary>
+<summary><b>Проверка на leaf2-pod1-dc1</b></summary>
 
 ```text
 leaf2-pod1-dc1#sh ip ospf neigh
@@ -392,7 +392,7 @@ Source Codes:
 </details>
 
 <details>
-<summary><b>Проверка на leaf3-pod1-dc1 (show ip ospf neighbor & show ip route ospf)</b></summary>
+<summary><b>Проверка на leaf3-pod1-dc1</b></summary>
 
 ```text
 leaf3-pod1-dc1#sh ip ospf neigh
